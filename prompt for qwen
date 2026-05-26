@@ -1,0 +1,243 @@
+• You are an expert Python data scientist and time-series researcher. Build a complete research-grade codebase for my
+  subject:
+
+  SMTA - Statistical Methods & Time Series Analysis
+
+  Project topic:
+  Delhi Air Quality Time Series Forecasting using Statistical Models
+
+  Dataset:
+  https://www.kaggle.com/datasets/kunshbhatia/delhi-air-quality-dataset/data
+
+  Execution environment:
+  This project will be developed and run on Kaggle Notebook only. Design the codebase so it works smoothly in Kaggle.
+  Use Kaggle-compatible paths:
+  - Input dataset path: /kaggle/input/delhi-air-quality-dataset/
+  - Output path: /kaggle/working/
+
+  Important constraint:
+  Use statistical time-series models only. Do not use machine learning or deep learning models such as Random Forest,
+  XGBoost, LSTM, GRU, Transformer, Prophet, etc. My teacher specifically wants ARIMA, SARIMA, and other strong
+  statistical time-series models.
+
+  Dataset description:
+  The dataset contains daily Delhi air quality records with columns like:
+  - date
+  - month
+  - year
+  - holidays_count
+  - days
+  - pm2_5
+  - pm10
+  - no2
+  - so2
+  - co
+  - ozone
+  - aqi
+
+  Main target variable:
+  AQI
+
+  Main objective:
+  Build a full Python codebase that performs exploratory analysis, statistical time-series modeling, forecasting, model
+  comparison, and result visualization for Delhi AQI forecasting.
+
+  Required models:
+  Implement and compare multiple statistical time-series models, including at least:
+
+  1. Naive Forecast
+  2. Seasonal Naive Forecast
+  3. Moving Average Forecast
+  4. Simple Exponential Smoothing
+  5. Holt’s Linear Trend Method
+  6. Holt-Winters Exponential Smoothing
+  7. ARIMA
+  8. SARIMA
+  9. SARIMAX using exogenous variables such as pollutants, holiday count, weekday, and month
+  10. VAR or VARMAX for multivariate pollutant and AQI relationships
+  11. Dynamic Regression / ARIMAX if appropriate
+  12. Any additional recent or advanced statistical time-series model that is still statistical, not ML/DL, if suitable
+
+  Codebase requirements:
+  Create a clean, modular Python project with this structure:
+
+  delhi-air-quality-smta/
+  │
+  ├── data/
+  │   ├── raw/
+  │   └── processed/
+  │
+  ├── notebooks/
+  │   └── exploratory_analysis.ipynb
+  │
+  ├── src/
+  │   ├── config.py
+  │   ├── data_loader.py
+  │   ├── preprocessing.py
+  │   ├── eda.py
+  │   ├── stationarity.py
+  │   ├── decomposition.py
+  │   ├── models_baseline.py
+  │   ├── models_arima.py
+  │   ├── models_sarima.py
+  │   ├── models_sarimax.py
+  │   ├── models_var.py
+  │   ├── evaluation.py
+  │   ├── visualization.py
+  │   └── main.py
+  │
+  ├── reports/
+  │   ├── figures/
+  │   └── tables/
+  │
+  ├── requirements.txt
+  ├── README.md
+  └── run_pipeline.py
+
+  Functional requirements:
+
+  1. Data loading
+  - The project will run inside Kaggle Notebook.
+  - Load the dataset from:
+    /kaggle/input/delhi-air-quality-dataset/
+  - Automatically search for the CSV file inside the Kaggle input folder if the exact filename is unknown.
+  - Save all generated outputs, figures, tables, and reports inside:
+    /kaggle/working/
+  - Automatically detect or construct a proper datetime column from date, month, and year.
+  - Sort observations chronologically.
+  - Set datetime as index.
+  - Handle missing values correctly.
+
+  2. Preprocessing
+  - Clean column names.
+  - Convert weekday and holiday columns properly.
+  - Create time-series features only for statistical/exogenous use:
+    - month
+    - weekday
+    - holiday indicator/count
+    - lag variables
+    - rolling mean if needed for analysis
+  - Avoid data leakage.
+
+  3. Exploratory Data Analysis
+  Generate and save plots for:
+  - AQI over time
+  - pollutant trends over time
+  - monthly AQI seasonality
+  - weekday AQI pattern
+  - holiday vs non-holiday AQI comparison
+  - correlation heatmap
+  - pollutant distribution plots
+  - rolling mean and rolling standard deviation
+  - seasonal subseries plots if possible
+
+  4. Time-series diagnostics
+  Include:
+  - ADF test
+  - KPSS test
+  - autocorrelation plot
+  - partial autocorrelation plot
+  - seasonal decomposition
+  - STL decomposition
+  - differencing analysis
+  - stationarity interpretation printed or saved to reports
+
+  5. Train-test split
+  Use chronological split only, not random split.
+  Example:
+  - 80% train
+  - 20% test
+
+  Also support walk-forward validation or expanding-window validation if feasible.
+
+  6. Modeling
+  For each model:
+  - fit on training data
+  - forecast on test period
+  - save forecast values
+  - save model summary where applicable
+  - plot actual vs predicted AQI
+  - calculate metrics
+
+  7. Evaluation metrics
+  Compare all models using:
+  - MAE
+  - RMSE
+  - MAPE
+  - sMAPE
+  - MASE
+  - AIC/BIC where applicable
+
+  Create a final model comparison table sorted by RMSE and save it as CSV.
+
+  8. Visualizations
+  Save publication-quality figures:
+  - actual vs forecast for every model
+  - residual plots
+  - residual histogram
+  - residual ACF/PACF
+  - model comparison bar chart
+  - forecast confidence intervals for ARIMA/SARIMA/SARIMAX where available
+
+  9. Research-paper readiness
+  The codebase should save all important outputs needed later for an IEEE research paper:
+  - dataset summary table
+  - missing value summary
+  - stationarity test results
+  - decomposition plots
+  - model comparison table
+  - best model forecast plot
+  - residual diagnostics of best model
+  - final conclusions in a text or markdown file
+
+  10. README
+  Write a complete README including:
+  - project title
+  - objective
+  - dataset source
+  - Kaggle execution instructions
+  - statistical methods used
+  - how to install dependencies if needed
+  - how to attach the Kaggle dataset to the notebook
+  - how to run the full pipeline using:
+    !python run_pipeline.py
+  - explanation of generated reports
+  - expected outputs
+
+  Technical requirements:
+  Use Python and common statistical/data libraries:
+  - pandas
+  - numpy
+  - matplotlib
+  - seaborn
+  - scipy
+  - statsmodels
+  - pmdarima if useful for auto_arima
+  - scikit-learn only for evaluation metrics, not for ML modeling
+
+  Kaggle-specific requirements:
+  - Use /kaggle/input/ only for reading data.
+  - Use /kaggle/working/ for all generated code, outputs, reports, figures, tables, and model results.
+  - Do not assume local Windows, Mac, or Linux desktop paths.
+  - Include Kaggle Notebook cells or commands needed to create the codebase files.
+  - If packages are missing, include Kaggle-compatible installation commands like:
+    !pip install pmdarima
+  - Make the project runnable with:
+    !python run_pipeline.py
+
+  Important coding standards:
+  - Keep the code beginner-readable but research-grade.
+  - Add comments wherever needed.
+  - Do not make it a notebook-only project. It must be a reusable modular codebase.
+  - Handle errors gracefully.
+  - Save all outputs automatically.
+  - Avoid data leakage.
+  - Use reproducible settings where applicable.
+  - Print clear progress messages while running the pipeline.
+
+  Expected final output:
+  A complete working Kaggle-compatible project folder with all source files, README, requirements.txt, and pipeline
+  script.
+
+  Before writing the code, first briefly explain the project design and modeling strategy. Then generate the full
+  codebase file by file.
