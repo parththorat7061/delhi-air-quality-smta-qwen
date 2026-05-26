@@ -1,0 +1,26 @@
+```
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.py~
+*.py.class
+*.pyc.class
+*.pyo.class
+*.pyd.class
+*.py~
+*.py.class~
+*.pyc.class~
+*.pyo.class~
+*.pyd.class~
+
+# Logs
+*.log
+
+# Environment
+.env
+.env.local
+*.env
+*.env.local
+```
